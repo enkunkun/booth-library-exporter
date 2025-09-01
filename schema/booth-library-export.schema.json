@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/booth-library-export.json",
+  "title": "BOOTH Library Export",
+  "description": "Items exported from BOOTH Library & Gifts by the userscript.",
+  "type": "array",
+  "minItems": 0,
+  "items": { "$ref": "#/$defs/item" },
+  "$defs": {
+    "urlOrNull": {
+      "description": "Absolute URL or null (when not resolvable).",
+      "anyOf": [
+        { "type": "string", "format": "uri" },
+        { "type": "null" }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "商品名。DOMから取得できない場合は空文字になることがあります。"
+        },
+        "cover_url": {
+          "$ref": "#/$defs/urlOrNull",
+          "description": "サムネイル画像URL。PNGを優先し、404時はJPG/JPEGや元URLへフォールバック。"
+        },
+        "url": {
+          "$ref": "#/$defs/urlOrNull",
+          "description": "商品ページのURL。"
+        },
+        "booth_name": {
+          "type": "string",
+          "description": "ブース名。取得不能時は空文字。"
+        },
+        "booth_url": {
+          "$ref": "#/$defs/urlOrNull",
+          "description": "ブースのURL（https://{account}.booth.pm/ など）。"
+        },
+        "booth_avatar_url": {
+          "$ref": "#/$defs/urlOrNull",
+          "description": "ブースのアイコン画像URL。PNG優先で解決、失敗時はフォールバックや元URL。"
+        },
+        "files": {
+          "type": "array",
+          "description": "アイテムに紐づく全ファイル名の配列（表示順）。空も可。",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "required": [
+        "title",
+        "cover_url",
+        "url",
+        "booth_name",
+        "booth_url",
+        "booth_avatar_url",
+        "files"
+      ]
+    }
+  },
+  "examples": [
+    [
+      {
+        "title": "模擬フレッツ光IPoE（第2版）【電子版】",
+        "cover_url": "https://booth.pximg.net/69d054c3-1741-48a8-bb00-6bb959354fb5/i/6456712/18394673-6798-40fd-a02f-88435f3c66ce.png",
+        "url": "https://booth.pm/ja/items/6456712",
+        "booth_name": "ぱいな情報開発",
+        "booth_url": "https://paina.booth.pm/",
+        "booth_avatar_url": "https://booth.pximg.net/users/655600/icon_image/0c09bac3-6fbe-4882-ae6c-38aeca887ca7.png",
+        "files": [
+          "模擬フレッツ光IPoE-v2_0_0-BOOTH販売-電子版.pdf",
+          "模擬フレッツ光IPoE-v2_0_1-BOOTH販売-電子版.pdf"
+        ]
+      }
+    ]
+  ]
+}
